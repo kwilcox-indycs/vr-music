@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artists — Sound Waves</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="home-btn" href="index.html">&larr; Home</a>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">Sound Waves</div>
+      <button class="close-sidebar" id="closeSidebar">&#10005;</button>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="what.html">What is Music?</a></li>
+        <li><a href="genres.html">Genres</a></li>
+        <li><a href="artists.html" class="active">Artists</a></li>
+        <li><a href="create.html">Create Music</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <p>Where words fail, music speaks</p>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main>
+    <section class="quiz-section">
+      <div class="quiz-card" id="quizCard">
+        <div id="quizStart">
+          <h2>Guess the Artist!</h2>
+          <p class="quiz-tagline">A clue pops up &mdash; you pick which artist it's about. How many can you get right?</p>
+          <button class="quiz-btn" id="quizStartBtn">Start Game</button>
+        </div>
+
+        <div id="quizPlay" style="display:none">
+          <div class="quiz-meta">
+            <span id="quizProgress">Question 1 of 10</span>
+            <span id="quizScore">Score: 0</span>
+          </div>
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="quizProgressFill" style="width:10%"></div></div>
+          <div class="quiz-question" id="quizQuestion">Loading...</div>
+          <div class="quiz-answers" id="quizAnswers"></div>
+          <div class="quiz-feedback" id="quizFeedback">&nbsp;</div>
+        </div>
+
+        <div id="quizEnd" style="display:none">
+          <button class="quiz-close" id="quizCloseBtn" aria-label="Close and return to start">&#10005;</button>
+          <h2>Game Over!</h2>
+          <div class="quiz-final-score" id="quizFinalScore">0 / 10</div>
+          <div class="quiz-final-msg" id="quizFinalMsg">Nice try!</div>
+          <button class="quiz-btn" id="quizPlayAgainBtn">Play Again</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-rainbow page-section">
+      <div class="explore-header">
+        <h2>Inspiring Artists</h2>
+        <p class="section-intro">"Every good and perfect gift is from above." &mdash; James 1:17. Click any name to learn their story.</p>
+      </div>
+
+      <div class="explore-grid">
+        <a href="beatles.html" class="explore-card explore-pink">
+          <img class="card-avatar" src="https://ts3.mm.bing.net/th?id=OIP.JZb6I9JJRZ2owbgcHtwN3gHaFv&pid=15.1" alt="The Beatles" />
+          <h3>The Beatles</h3>
+          <p>Rock&nbsp;&middot;&nbsp;Liverpool, England</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="beyonce.html" class="explore-card explore-yellow">
+          <img class="card-avatar" src="https://ts3.mm.bing.net/th?id=OIP.Kjma4IXvXjYN4cgUA7AMpgHaLH&pid=15.1" alt="Beyonc&eacute;" />
+          <h3>Beyonc&eacute;</h3>
+          <p>Pop / R&amp;B&nbsp;&middot;&nbsp;Houston, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="mozart.html" class="explore-card explore-blue">
+          <img class="card-avatar" src="https://ts1.mm.bing.net/th?id=OIP.tzFGd5kssEQr_o1LZ5VG5AHaJD&pid=15.1" alt="Mozart" />
+          <h3>Mozart</h3>
+          <p>Classical&nbsp;&middot;&nbsp;Salzburg, Austria</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="kendrick.html" class="explore-card explore-green">
+          <img class="card-avatar" src="https://ts4.mm.bing.net/th?id=OIP.CnwyhGByaIlDOukPo3FvdgHaJj&pid=15.1" alt="Kendrick Lamar" />
+          <h3>Kendrick Lamar</h3>
+          <p>Hip-Hop&nbsp;&middot;&nbsp;Compton, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="taylor.html" class="explore-card explore-pink">
+          <img class="card-avatar" src="https://ts4.mm.bing.net/th?id=OIP.rtHxOHKvP90GNDGhxzphsgHaKR&pid=15.1" alt="Taylor Swift" />
+          <h3>Taylor Swift</h3>
+          <p>Pop / Country&nbsp;&middot;&nbsp;Pennsylvania, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="armstrong.html" class="explore-card explore-yellow">
+          <img class="card-avatar" src="https://ts2.mm.bing.net/th?id=OIP.KMaNW1dxHu5PKj-7Cvv4vwHaJc&pid=15.1" alt="Louis Armstrong" />
+          <h3>Louis Armstrong</h3>
+          <p>Jazz&nbsp;&middot;&nbsp;New Orleans, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="raye.html" class="explore-card explore-purple">
+          <img class="card-avatar" src="https://ts2.mm.bing.net/th?id=OIP.vlvyYgbbs3WxiQI_vRgWsAHaJ3&pid=15.1" alt="Raye" />
+          <h3>Raye</h3>
+          <p>Pop / R&amp;B&nbsp;&middot;&nbsp;London, England</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="olivia-dean.html" class="explore-card explore-orange">
+          <img class="card-avatar" src="https://ts1.mm.bing.net/th?id=OIP.3QOgWfYuh_vU2XiZu-NywAHaLG&pid=15.1" alt="Olivia Dean" />
+          <h3>Olivia Dean</h3>
+          <p>Soul / Pop&nbsp;&middot;&nbsp;London, England</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="queen.html" class="explore-card explore-blue">
+          <img class="card-avatar" src="https://ts2.mm.bing.net/th?id=OIP.eYUDWlYHSCnbuJUqv1bv4AHaK9&pid=15.1" alt="Queen" />
+          <h3>Queen</h3>
+          <p>Rock&nbsp;&middot;&nbsp;London, England</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="kelly-clarkson.html" class="explore-card explore-green">
+          <img class="card-avatar" src="https://ts4.mm.bing.net/th?id=OIP.yQ0yfzBXQXyZnygd_PLzgwHaLE&pid=15.1" alt="Kelly Clarkson" />
+          <h3>Kelly Clarkson</h3>
+          <p>Pop&nbsp;&middot;&nbsp;Texas, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="sabrina-carpenter.html" class="explore-card explore-pink">
+          <img class="card-avatar" src="https://ts3.mm.bing.net/th?id=OIP.Vqt7GQfWXV_w-HSShbMy4AHaJ4&pid=15.1" alt="Sabrina Carpenter" />
+          <h3>Sabrina Carpenter</h3>
+          <p>Pop&nbsp;&middot;&nbsp;Pennsylvania, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="aretha-franklin.html" class="explore-card explore-orange">
+          <img class="card-avatar" src="https://ts2.mm.bing.net/th?id=OIP.cnk0d9AFuGUJ6KY6_h6qjgHaHa&pid=15.1" alt="Aretha Franklin" />
+          <h3>Aretha Franklin</h3>
+          <p>Soul / R&amp;B&nbsp;&middot;&nbsp;Memphis, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="ariana-grande.html" class="explore-card explore-purple">
+          <img class="card-avatar" src="https://ts2.mm.bing.net/th?id=OIP.Up7prVVexIEuSbfw__WjEwHaEs&pid=15.1" alt="Ariana Grande" />
+          <h3>Ariana Grande</h3>
+          <p>Pop / R&amp;B&nbsp;&middot;&nbsp;Florida, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="michael-jackson.html" class="explore-card explore-green">
+          <img class="card-avatar" src="https://ts1.mm.bing.net/th?id=OIP.dlQSuL9835p1_Nunuk_VBQHaLi&pid=15.1" alt="Michael Jackson" />
+          <h3>Michael Jackson</h3>
+          <p>Pop / R&amp;B&nbsp;&middot;&nbsp;Indiana, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+
+        <a href="bb-king.html" class="explore-card explore-yellow">
+          <img class="card-avatar" src="https://ts1.mm.bing.net/th?id=OIP.OYuxR8HCp6UgkpAbB1B-iQHaJC&pid=15.1" alt="B.B. King" />
+          <h3>B.B. King</h3>
+          <p>Blues&nbsp;&middot;&nbsp;Mississippi, USA</p>
+          <span class="explore-arrow">&rarr;</span>
+        </a>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with love for music lovers</p>
+      <p class="footer-small">&copy; 2026 Sound Waves</p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      var ARTISTS = [
+        "The Beatles", "Beyoncé", "Mozart", "Kendrick Lamar", "Taylor Swift",
+        "Louis Armstrong", "Raye", "Olivia Dean", "Queen", "Kelly Clarkson",
+        "Sabrina Carpenter", "Aretha Franklin", "Ariana Grande",
+        "Michael Jackson", "B.B. King"
+      ];
+
+      var GAME_LENGTH = 10;
+
+      var QUESTIONS = [
+        // The Beatles
+        { clue: "Formed in Liverpool in 1960, this band held the top 5 spots on the Billboard Hot 100 in April 1964.", answer: "The Beatles" },
+        { clue: "John, Paul, George, and Ringo released the legendary 1967 album 'Sgt. Pepper's Lonely Hearts Club Band'.", answer: "The Beatles" },
+        { clue: "Their final live performance was a surprise rooftop concert in London in 1969.", answer: "The Beatles" },
+        { clue: "Holds the record for the most #1 Billboard singles ever — 20 in total.", answer: "The Beatles" },
+
+        // Beyoncé
+        { clue: "Has won 35 Grammys — more than any other artist in history.", answer: "Beyoncé" },
+        { clue: "Her 2016 visual album 'Lemonade' was a cultural phenomenon.", answer: "Beyoncé" },
+        { clue: "Became the first Black woman to headline Coachella in 2018, in a show fans called 'Beychella'.", answer: "Beyoncé" },
+        { clue: "Her 2024 album 'Cowboy Carter' made her the first Black woman with a #1 country album.", answer: "Beyoncé" },
+
+        // Mozart
+        { clue: "A child prodigy who composed over 800 works before dying at age 35 in 1791.", answer: "Mozart" },
+        { clue: "Wrote his first symphony at age 8 and composed operas like 'The Marriage of Figaro' and 'Don Giovanni'.", answer: "Mozart" },
+        { clue: "His final work, the unfinished 'Requiem', was completed by his students after his death.", answer: "Mozart" },
+        { clue: "Composed 'Eine kleine Nachtmusik' in 1787 — one of classical music's most famous pieces.", answer: "Mozart" },
+
+        // Kendrick Lamar
+        { clue: "Won a Pulitzer Prize in Music for the album DAMN.", answer: "Kendrick Lamar" },
+        { clue: "From Compton, California — released the acclaimed 2015 album 'To Pimp a Butterfly'.", answer: "Kendrick Lamar" },
+        { clue: "His 2024 diss track 'Not Like Us' became a chart-topping cultural moment.", answer: "Kendrick Lamar" },
+        { clue: "Headlined the Super Bowl LIX Halftime Show in 2025.", answer: "Kendrick Lamar" },
+
+        // Taylor Swift
+        { clue: "Their record-breaking Eras Tour grossed over $2 billion worldwide.", answer: "Taylor Swift" },
+        { clue: "Has won Album of the Year at the Grammys a record four times.", answer: "Taylor Swift" },
+        { clue: "Began re-recording her early albums as 'Taylor's Version' starting in 2021.", answer: "Taylor Swift" },
+        { clue: "Time magazine's Person of the Year in 2023.", answer: "Taylor Swift" },
+
+        // Louis Armstrong
+        { clue: "Jazz legend nicknamed 'Satchmo' who recorded 'What a Wonderful World' in 1968.", answer: "Louis Armstrong" },
+        { clue: "His 1964 hit 'Hello, Dolly!' knocked The Beatles off the #1 spot.", answer: "Louis Armstrong" },
+        { clue: "New Orleans-born trumpeter who is credited with inventing jazz soloing and scat singing.", answer: "Louis Armstrong" },
+        { clue: "Led the famous Hot Five and Hot Seven recording groups starting in 1925.", answer: "Louis Armstrong" },
+
+        // Raye
+        { clue: "Won 6 BRIT Awards in a single night in 2024 — the most ever at one ceremony.", answer: "Raye" },
+        { clue: "British singer whose 2022 song 'Escapism' became her first UK #1 hit.", answer: "Raye" },
+        { clue: "Released the acclaimed album 'My 21st Century Blues' in 2023.", answer: "Raye" },
+        { clue: "Was released from her record label in 2021 before going independent and breaking through.", answer: "Raye" },
+
+        // Olivia Dean
+        { clue: "Young East London soul singer whose debut album 'Messy' was nominated for the 2023 Mercury Prize.", answer: "Olivia Dean" },
+        { clue: "Attended the BRIT School and got her viral start with 'Reason to Stay' on TikTok.", answer: "Olivia Dean" },
+        { clue: "Wrote the song 'Carmen' as a tribute to her Guyanese grandmother of the Windrush generation.", answer: "Olivia Dean" },
+        { clue: "Released the sophomore album 'The Art of Loving' in 2025.", answer: "Olivia Dean" },
+
+        // Queen
+        { clue: "Played a legendary 20-minute set at Live Aid in 1985 with Freddie Mercury.", answer: "Queen" },
+        { clue: "Their 1975 epic 'Bohemian Rhapsody' spent 9 weeks at #1 on the UK charts.", answer: "Queen" },
+        { clue: "Lead guitarist Brian May earned a PhD in astrophysics in 2007.", answer: "Queen" },
+        { clue: "British rock band formed in London in 1970 with John Deacon on bass.", answer: "Queen" },
+
+        // Kelly Clarkson
+        { clue: "The very first winner of American Idol, back in 2002.", answer: "Kelly Clarkson" },
+        { clue: "Her 2004 hit 'Since U Been Gone' became a pop-rock anthem.", answer: "Kelly Clarkson" },
+        { clue: "Hosts a daytime talk show known for its 'Kellyoke' cover segment.", answer: "Kelly Clarkson" },
+        { clue: "Won a Grammy for the 2011 empowerment hit 'Stronger (What Doesn't Kill You)'.", answer: "Kelly Clarkson" },
+
+        // Sabrina Carpenter
+        { clue: "Released 'Espresso' in April 2024 — the song of the summer.", answer: "Sabrina Carpenter" },
+        { clue: "Played Maya Hart on the Disney Channel show 'Girl Meets World'.", answer: "Sabrina Carpenter" },
+        { clue: "Her 2024 album 'Short n' Sweet' debuted at #1 on the Billboard 200.", answer: "Sabrina Carpenter" },
+        { clue: "Opened for Taylor Swift's Eras Tour in 2023 before her solo breakthrough.", answer: "Sabrina Carpenter" },
+
+        // Aretha Franklin
+        { clue: "First woman ever inducted into the Rock and Roll Hall of Fame, back in 1987.", answer: "Aretha Franklin" },
+        { clue: "Known as the 'Queen of Soul' — her 1967 hit 'Respect' became a feminist anthem.", answer: "Aretha Franklin" },
+        { clue: "Her 1972 live gospel album 'Amazing Grace' is her best-selling record.", answer: "Aretha Franklin" },
+        { clue: "Sang 'My Country, 'Tis of Thee' at President Obama's first inauguration in 2009.", answer: "Aretha Franklin" },
+
+        // Ariana Grande
+        { clue: "Plays Glinda in the 'Wicked' films and is known for her four-octave vocal range.", answer: "Ariana Grande" },
+        { clue: "Organized the One Love Manchester benefit concert after the 2017 attack at her show.", answer: "Ariana Grande" },
+        { clue: "Released the hit albums 'Sweetener' (2018) and 'thank u, next' (2019).", answer: "Ariana Grande" },
+        { clue: "Started out as Cat Valentine on the Nickelodeon shows 'Victorious' and 'Sam & Cat'.", answer: "Ariana Grande" },
+
+        // Michael Jackson
+        { clue: "Known as the 'King of Pop' and released the best-selling album of all time, 'Thriller'.", answer: "Michael Jackson" },
+        { clue: "Debuted the moonwalk on TV at the 'Motown 25' special in 1983.", answer: "Michael Jackson" },
+        { clue: "Started his career as a child with his brothers in the Jackson 5, signed to Motown in 1969.", answer: "Michael Jackson" },
+        { clue: "Released the 1987 album 'Bad' which featured 'Smooth Criminal' and 'Man in the Mirror'.", answer: "Michael Jackson" },
+
+        // B.B. King
+        { clue: "The 'King of the Blues' &mdash; played a beloved guitar named Lucille.", answer: "B.B. King" },
+        { clue: "Best known for the 1969 blues hit 'The Thrill Is Gone'.", answer: "B.B. King" },
+        { clue: "Mississippi-born guitarist who performed an estimated 15,000 concerts in his lifetime.", answer: "B.B. King" },
+        { clue: "Recorded the Grammy-winning 2000 duet album 'Riding with the King' with Eric Clapton.", answer: "B.B. King" }
+      ];
+
+      function shuffle(arr) {
+        var a = arr.slice();
+        for (var i = a.length - 1; i > 0; i--) {
+          var j = Math.floor(Math.random() * (i + 1));
+          var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+        }
+        return a;
+      }
+
+      var SHAPES = ["A", "B", "C", "D"];
+      var COLORS = ["quiz-pink", "quiz-yellow", "quiz-aqua", "quiz-coral"];
+
+      var state = { idx: 0, score: 0, order: [], locked: false };
+
+      var startEl = document.getElementById("quizStart");
+      var playEl = document.getElementById("quizPlay");
+      var endEl = document.getElementById("quizEnd");
+      var progressEl = document.getElementById("quizProgress");
+      var scoreEl = document.getElementById("quizScore");
+      var fillEl = document.getElementById("quizProgressFill");
+      var questionEl = document.getElementById("quizQuestion");
+      var answersEl = document.getElementById("quizAnswers");
+      var feedbackEl = document.getElementById("quizFeedback");
+      var finalScoreEl = document.getElementById("quizFinalScore");
+      var finalMsgEl = document.getElementById("quizFinalMsg");
+
+      function startGame() {
+        state.idx = 0;
+        state.score = 0;
+        state.order = shuffle(QUESTIONS.map(function (_, i) { return i; })).slice(0, GAME_LENGTH);
+        state.locked = false;
+        startEl.style.display = "none";
+        endEl.style.display = "none";
+        playEl.style.display = "block";
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        state.locked = false;
+        feedbackEl.textContent = " ";
+        feedbackEl.className = "quiz-feedback";
+
+        var q = QUESTIONS[state.order[state.idx]];
+        var wrongPool = ARTISTS.filter(function (a) { return a !== q.answer; });
+        var wrongs = shuffle(wrongPool).slice(0, 3);
+        var choices = shuffle([q.answer].concat(wrongs));
+
+        progressEl.textContent = "Question " + (state.idx + 1) + " of " + GAME_LENGTH;
+        scoreEl.textContent = "Score: " + state.score;
+        fillEl.style.width = (((state.idx) / GAME_LENGTH) * 100) + "%";
+        questionEl.textContent = q.clue;
+
+        answersEl.innerHTML = "";
+        choices.forEach(function (name, i) {
+          var btn = document.createElement("button");
+          btn.className = "quiz-answer " + COLORS[i];
+          btn.dataset.name = name;
+          var shape = document.createElement("span");
+          shape.className = "quiz-shape";
+          shape.textContent = SHAPES[i];
+          var label = document.createElement("span");
+          label.className = "quiz-text";
+          label.textContent = name;
+          btn.appendChild(shape);
+          btn.appendChild(label);
+          btn.addEventListener("click", function () { pickAnswer(btn, name, q.answer); });
+          answersEl.appendChild(btn);
+        });
+      }
+
+      function pickAnswer(btn, picked, correct) {
+        if (state.locked) return;
+        state.locked = true;
+        var buttons = answersEl.querySelectorAll(".quiz-answer");
+        buttons.forEach(function (b) {
+          b.disabled = true;
+          if (b.dataset.name === correct) {
+            b.classList.add("is-correct");
+          } else if (b === btn) {
+            b.classList.add("is-wrong");
+          } else {
+            b.classList.add("is-faded");
+          }
+        });
+
+        if (picked === correct) {
+          state.score += 1;
+          feedbackEl.textContent = "Correct!";
+          feedbackEl.className = "quiz-feedback correct";
+        } else {
+          feedbackEl.textContent = "Not quite — it's " + correct + ".";
+          feedbackEl.className = "quiz-feedback incorrect";
+        }
+        scoreEl.textContent = "Score: " + state.score;
+        fillEl.style.width = (((state.idx + 1) / GAME_LENGTH) * 100) + "%";
+
+        setTimeout(function () {
+          state.idx += 1;
+          if (state.idx >= GAME_LENGTH) {
+            endGame();
+          } else {
+            renderQuestion();
+          }
+        }, 1500);
+      }
+
+      function endGame() {
+        playEl.style.display = "none";
+        endEl.style.display = "block";
+        finalScoreEl.textContent = state.score + " / " + GAME_LENGTH;
+        var msg;
+        if (state.score === GAME_LENGTH) { msg = "Perfect score! You're a music wizard."; }
+        else if (state.score >= 8) { msg = "Amazing! You really know your artists."; }
+        else if (state.score >= 5) { msg = "Solid! Keep exploring the artists."; }
+        else if (state.score >= 2) { msg = "Not bad — try again to climb higher!"; }
+        else { msg = "Click an artist below to learn more, then try again!"; }
+        finalMsgEl.textContent = msg;
+      }
+
+      function resetToStart() {
+        playEl.style.display = "none";
+        endEl.style.display = "none";
+        startEl.style.display = "block";
+        state.idx = 0;
+        state.score = 0;
+        state.locked = false;
+      }
+
+      document.getElementById("quizStartBtn").addEventListener("click", startGame);
+      document.getElementById("quizPlayAgainBtn").addEventListener("click", startGame);
+      document.getElementById("quizCloseBtn").addEventListener("click", resetToStart);
+    })();
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>

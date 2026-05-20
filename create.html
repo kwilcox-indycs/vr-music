@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Make a Song &mdash; Sound Waves</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <button class="hamburger" id="hamburger" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="home-btn" href="index.html">&larr; Home</a>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">Sound Waves</div>
+      <button class="close-sidebar" id="closeSidebar">&#10005;</button>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="explore.html">Explore</a></li>
+        <li><a href="what.html">What is Music?</a></li>
+        <li><a href="genres.html">Genres</a></li>
+        <li><a href="artists.html">Artists</a></li>
+        <li><a href="create.html" class="active">Create Music</a></li>
+      </ul>
+    </nav>
+    <div class="sidebar-footer">
+      <p>Where words fail, music speaks</p>
+    </div>
+  </aside>
+  <div class="overlay" id="overlay"></div>
+
+  <main>
+    <section class="section section-green page-section">
+      <h2>Make Your Own Song</h2>
+      <p class="section-intro">"Sing to him a new song; play skillfully, and shout for joy." &mdash; Psalm 33:3. Six choices, one real song &mdash; build it step by step.</p>
+
+      <div class="builder" id="builder">
+        <div class="builder-progress">
+          <div class="builder-step-label" id="stepLabel">Step 1 of 6</div>
+          <div class="builder-dots" id="builderDots"></div>
+        </div>
+
+        <!-- STEP 1: VIBE -->
+        <div class="builder-step active" data-step="1">
+          <h3 class="builder-title">1. Pick a Vibe</h3>
+          <p class="builder-explain">Every song has a feeling. The vibe decides whether your song will sound bright and cheerful, soft and sad, mysterious, or dreamy. Musicians call this choice the <strong>key</strong> &mdash; it picks which notes belong together.</p>
+          <div class="builder-options" id="vibeOptions"></div>
+        </div>
+
+        <!-- STEP 2: TEMPO -->
+        <div class="builder-step" data-step="2">
+          <h3 class="builder-title">2. Pick a Tempo</h3>
+          <p class="builder-explain">Tempo is how fast your song moves. It's measured in <strong>BPM</strong> &mdash; beats per minute. A slow ballad might be 70 BPM, while a dance track is usually 120 or faster. Tap a tempo to hear it click.</p>
+          <div class="builder-options" id="tempoOptions"></div>
+        </div>
+
+        <!-- STEP 3: DRUMS -->
+        <div class="builder-step" data-step="3">
+          <h3 class="builder-title">3. Pick a Drum Beat</h3>
+          <p class="builder-explain">Drums are the heartbeat of your song. The pattern of kick (low boom), snare (sharp crack), and hi-hat (tiny tick) is what makes a song feel like pop, rock, hip-hop, or anything else. Tap a beat to preview it.</p>
+          <div class="builder-options" id="drumOptions"></div>
+        </div>
+
+        <!-- STEP 4: CHORDS -->
+        <div class="builder-step" data-step="4">
+          <h3 class="builder-title">4. Pick a Chord Progression</h3>
+          <p class="builder-explain">A <strong>chord</strong> is three or more notes played together. A <strong>chord progression</strong> is the order they move in &mdash; the foundation that everything else sits on top of. These four progressions power thousands of hit songs.</p>
+          <div class="builder-options" id="chordOptions"></div>
+        </div>
+
+        <!-- STEP 5: MELODY -->
+        <div class="builder-step" data-step="5">
+          <h3 class="builder-title">5. Pick a Melody Shape</h3>
+          <p class="builder-explain">The <strong>melody</strong> is the tune you'd sing along to &mdash; the part you remember. Different melody shapes give very different feelings: sparkly and high, bouncy and playful, smooth and flowing, or dramatic and bold.</p>
+          <div class="builder-options" id="melodyOptions"></div>
+        </div>
+
+        <!-- STEP 6: NAME + PLAY -->
+        <div class="builder-step" data-step="6">
+          <h3 class="builder-title">6. Name Your Song &amp; Play It!</h3>
+          <p class="builder-explain">Every great song needs a title. Type one in, then hit the big button to hear everything you built playing together: drums, bass, chords, and melody.</p>
+
+          <div class="builder-recipe" id="builderRecipe"></div>
+
+          <input type="text" id="songName" class="builder-name" placeholder="Type your song title here..." maxlength="40" />
+
+          <button class="builder-play" id="builderPlay">
+            <span class="play-icon">&#9658;</span>
+            <span class="play-text">Play My Song</span>
+          </button>
+
+          <div class="builder-now-playing" id="nowPlaying"></div>
+
+          <button class="builder-restart" id="builderRestart">Start Over</button>
+        </div>
+
+        <div class="builder-nav">
+          <button class="builder-back" id="builderBack">&larr; Back</button>
+          <button class="builder-next" id="builderNext" disabled>Next &rarr;</button>
+        </div>
+      </div>
+
+      <div class="fun-fact">
+        <h3>Bonus: Try the Mini Keyboard!</h3>
+        <p>Click the keys (or press A, S, D, F, G, H, J on your keyboard) to play notes:</p>
+        <div class="piano" id="piano">
+          <div class="key" data-note="C" data-key="a">A</div>
+          <div class="key" data-note="D" data-key="s">S</div>
+          <div class="key" data-note="E" data-key="d">D</div>
+          <div class="key" data-note="F" data-key="f">F</div>
+          <div class="key" data-note="G" data-key="g">G</div>
+          <div class="key" data-note="A" data-key="h">H</div>
+          <div class="key" data-note="B" data-key="j">J</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>Made with love for music lovers</p>
+      <p class="footer-small">&copy; 2026 Sound Waves</p>
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+  // ============ SONG BUILDER GAME ============
+  (function () {
+    const VIBES = [
+      { id: 'happy',     name: 'Happy',     desc: 'Bright, cheerful, major key',     root: 60, scale: 'major',  color: 0 },
+      { id: 'sad',       name: 'Sad',       desc: 'Soft, emotional, minor key',      root: 57, scale: 'minor',  color: 1 },
+      { id: 'mysterious',name: 'Mysterious',desc: 'Dark and curious, minor key',     root: 62, scale: 'minor',  color: 2 },
+      { id: 'dreamy',    name: 'Dreamy',    desc: 'Floaty and warm, major key',      root: 65, scale: 'major',  color: 3 }
+    ];
+
+    const TEMPOS = [
+      { id: 'slow',   name: 'Slow Ballad',   desc: '70 BPM &mdash; gentle, emotional', bpm: 70,  color: 0 },
+      { id: 'mid',    name: 'Steady Groove', desc: '95 BPM &mdash; relaxed, smooth',   bpm: 95,  color: 1 },
+      { id: 'upbeat', name: 'Upbeat Pop',    desc: '120 BPM &mdash; happy, danceable', bpm: 120, color: 2 },
+      { id: 'fast',   name: 'High Energy',   desc: '140 BPM &mdash; fast, exciting',   bpm: 140, color: 3 }
+    ];
+
+    // Each pattern is 16 sixteenth-notes per measure.
+    // 1 = hit, 0 = silent.
+    const DRUMS = [
+      { id: 'simple', name: 'Simple Beat',   desc: 'Steady kick and snare, the basics',
+        kick:  [1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+        snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+        hat:   [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], color: 0 },
+      { id: 'pop', name: 'Pop Beat', desc: 'The four-on-the-floor pop classic',
+        kick:  [1,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0],
+        snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+        hat:   [1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1], color: 1 },
+      { id: 'rock', name: 'Rock Beat',   desc: 'Big and driving, the classic rock pulse',
+        kick:  [1,0,0,0,0,0,1,0,1,0,0,0,0,0,0,0],
+        snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+        hat:   [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,0], color: 2 },
+      { id: 'hiphop', name: 'Hip-Hop Beat', desc: 'Laid-back, with a swing feel',
+        kick:  [1,0,0,0,0,0,1,1,0,0,0,0,0,0,0,0],
+        snare: [0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+        hat:   [1,0,1,0,1,0,1,0,1,0,1,0,1,0,1,1], color: 3 }
+    ];
+
+    // Chord progressions in scale degrees (1-based: 1=I, 2=ii, etc.)
+    // Each chord plays for one measure.
+    const PROGRESSIONS = [
+      { id: 'pop',     name: 'Pop Anthem',   desc: 'I &ndash; V &ndash; vi &ndash; IV (in every hit ever)',  degrees: [1,5,6,4], color: 0 },
+      { id: 'classic', name: 'Classic',      desc: 'I &ndash; IV &ndash; V &ndash; I (rock and roll roots)', degrees: [1,4,5,1], color: 1 },
+      { id: 'emotion', name: 'Emotional',    desc: 'vi &ndash; IV &ndash; I &ndash; V (sad but hopeful)',    degrees: [6,4,1,5], color: 2 },
+      { id: 'jazz',    name: 'Jazzy',        desc: 'ii &ndash; V &ndash; I &ndash; vi (smooth and smart)',   degrees: [2,5,1,6], color: 3 }
+    ];
+
+    // Melody patterns are scale-degree offsets played as 8 eighth-notes per measure.
+    // null = rest. Numbers are scale degrees relative to the chord root.
+    const MELODIES = [
+      { id: 'sparkle', name: 'Sparkle',  desc: 'High and twinkly, like fairy bells',
+        pattern: [8,null,10,8,12,null,10,8], octave: 1, color: 0 },
+      { id: 'bouncy',  name: 'Bouncy',   desc: 'Playful jumps, hard to sit still',
+        pattern: [1,3,5,3,1,5,3,1], octave: 0, color: 1 },
+      { id: 'smooth',  name: 'Smooth',   desc: 'Steps up and down, flowing like water',
+        pattern: [1,2,3,5,5,3,2,1], octave: 0, color: 2 },
+      { id: 'dramatic',name: 'Dramatic', desc: 'Bold leaps that grab your attention',
+        pattern: [1,5,null,8,5,1,null,5], octave: 0, color: 3 }
+    ];
+
+    // Major/minor scale intervals (semitones from root)
+    const SCALES = {
+      major: [0, 2, 4, 5, 7, 9, 11, 12, 14, 16, 17, 19, 21],
+      minor: [0, 2, 3, 5, 7, 8, 10, 12, 14, 15, 17, 19, 20]
+    };
+
+    const state = {
+      step: 1,
+      vibe: null,
+      tempo: null,
+      drum: null,
+      chord: null,
+      melody: null,
+      name: ''
+    };
+
+    // --- AUDIO ENGINE ---
+    let audioCtx = null;
+    function ensureCtx() {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      return audioCtx;
+    }
+    function midiFreq(m) { return 440 * Math.pow(2, (m - 69) / 12); }
+
+    function scaleNote(degree, vibe, octaveShift) {
+      const scale = SCALES[vibe.scale];
+      const idx = Math.max(0, Math.min(scale.length - 1, degree - 1));
+      const semitones = scale[idx];
+      return midiFreq(vibe.root + semitones + (octaveShift || 0) * 12);
+    }
+
+    function buildChord(degree, vibe) {
+      // Triad: root, third (2 scale steps up), fifth (4 scale steps up)
+      return [
+        scaleNote(degree, vibe, 0),
+        scaleNote(degree + 2, vibe, 0),
+        scaleNote(degree + 4, vibe, 0)
+      ];
+    }
+
+    function tone(freq, start, duration, type, peakGain) {
+      const ctx = ensureCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = type || 'sine';
+      osc.frequency.value = freq;
+      const g = peakGain == null ? 0.18 : peakGain;
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(g, start + 0.01);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + duration + 0.05);
+    }
+
+    function kick(start) {
+      const ctx = ensureCtx();
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(150, start);
+      osc.frequency.exponentialRampToValueAtTime(40, start + 0.15);
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.9, start + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.25);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.3);
+    }
+
+    function noiseBuffer(duration) {
+      const ctx = ensureCtx();
+      const length = Math.floor(ctx.sampleRate * duration);
+      const buf = ctx.createBuffer(1, length, ctx.sampleRate);
+      const data = buf.getChannelData(0);
+      for (let i = 0; i < length; i++) data[i] = Math.random() * 2 - 1;
+      return buf;
+    }
+
+    function snare(start) {
+      const ctx = ensureCtx();
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer(0.2);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 1000;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.5, start + 0.005);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.15);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(start);
+      src.stop(start + 0.2);
+      // Add a tonal layer
+      const osc = ctx.createOscillator();
+      const g2 = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.value = 200;
+      g2.gain.setValueAtTime(0.0001, start);
+      g2.gain.exponentialRampToValueAtTime(0.25, start + 0.005);
+      g2.gain.exponentialRampToValueAtTime(0.0001, start + 0.1);
+      osc.connect(g2);
+      g2.connect(ctx.destination);
+      osc.start(start);
+      osc.stop(start + 0.15);
+    }
+
+    function hihat(start) {
+      const ctx = ensureCtx();
+      const src = ctx.createBufferSource();
+      src.buffer = noiseBuffer(0.08);
+      const filter = ctx.createBiquadFilter();
+      filter.type = 'highpass';
+      filter.frequency.value = 7000;
+      const gain = ctx.createGain();
+      gain.gain.setValueAtTime(0.0001, start);
+      gain.gain.exponentialRampToValueAtTime(0.15, start + 0.002);
+      gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.06);
+      src.connect(filter);
+      filter.connect(gain);
+      gain.connect(ctx.destination);
+      src.start(start);
+      src.stop(start + 0.1);
+    }
+
+    // --- PREVIEW HELPERS ---
+    function previewVibe(vibe) {
+      ensureCtx();
+      const now = audioCtx.currentTime;
+      const chord = buildChord(1, vibe);
+      chord.forEach((f, i) => tone(f, now + i * 0.05, 1.2, 'triangle', 0.15));
+    }
+
+    function previewTempo(tempo) {
+      ensureCtx();
+      const now = audioCtx.currentTime;
+      const beat = 60 / tempo.bpm;
+      for (let i = 0; i < 4; i++) {
+        if (i % 2 === 0) kick(now + i * beat);
+        else snare(now + i * beat);
+        hihat(now + i * beat);
+        hihat(now + i * beat + beat / 2);
+      }
+    }
+
+    function previewDrum(drum) {
+      ensureCtx();
+      const now = audioCtx.currentTime;
+      const bpm = state.tempo ? state.tempo.bpm : 100;
+      const sixteenth = 60 / bpm / 4;
+      for (let i = 0; i < 16; i++) {
+        const t = now + i * sixteenth;
+        if (drum.kick[i])  kick(t);
+        if (drum.snare[i]) snare(t);
+        if (drum.hat[i])   hihat(t);
+      }
+    }
+
+    function previewChord(prog) {
+      ensureCtx();
+      const now = audioCtx.currentTime;
+      const vibe = state.vibe || VIBES[0];
+      prog.degrees.forEach((d, i) => {
+        const chord = buildChord(d, vibe);
+        chord.forEach(f => tone(f, now + i * 0.55, 0.5, 'triangle', 0.13));
+      });
+    }
+
+    function previewMelody(mel) {
+      ensureCtx();
+      const now = audioCtx.currentTime;
+      const vibe = state.vibe || VIBES[0];
+      mel.pattern.forEach((d, i) => {
+        if (d == null) return;
+        const f = scaleNote(d, vibe, mel.octave);
+        tone(f, now + i * 0.18, 0.16, 'square', 0.1);
+      });
+    }
+
+    // --- FULL SONG ---
+    function playSong() {
+      ensureCtx();
+      const vibe = state.vibe;
+      const tempo = state.tempo;
+      const drum = state.drum;
+      const prog = state.chord;
+      const mel = state.melody;
+      if (!vibe || !tempo || !drum || !prog || !mel) return;
+
+      const beat = 60 / tempo.bpm;
+      const sixteenth = beat / 4;
+      const eighth = beat / 2;
+      const measure = beat * 4;
+      const measures = prog.degrees.length * 2; // play progression twice
+      const startTime = audioCtx.currentTime + 0.1;
+
+      for (let m = 0; m < measures; m++) {
+        const mStart = startTime + m * measure;
+        const degree = prog.degrees[m % prog.degrees.length];
+        const chord = buildChord(degree, vibe);
+
+        // Drums
+        for (let i = 0; i < 16; i++) {
+          const t = mStart + i * sixteenth;
+          if (drum.kick[i])  kick(t);
+          if (drum.snare[i]) snare(t);
+          if (drum.hat[i])   hihat(t);
+        }
+
+        // Bass line (root note an octave down, on beats 1 and 3)
+        const bassFreq = scaleNote(degree, vibe, -2);
+        tone(bassFreq, mStart, beat * 1.5, 'sawtooth', 0.18);
+        tone(bassFreq, mStart + beat * 2, beat * 1.5, 'sawtooth', 0.18);
+
+        // Pad chord (held for the measure)
+        chord.forEach(f => tone(f, mStart, measure * 0.95, 'triangle', 0.07));
+
+        // Melody (8 eighth-notes)
+        mel.pattern.forEach((d, i) => {
+          if (d == null) return;
+          const f = scaleNote(d, vibe, mel.octave);
+          tone(f, mStart + i * eighth, eighth * 0.9, 'square', 0.09);
+        });
+      }
+
+      const totalSec = measures * measure;
+      const nowPlaying = document.getElementById('nowPlaying');
+      const title = state.name || 'Untitled';
+      nowPlaying.innerHTML = '<span class="np-pulse"></span> Now playing: <strong>"' + escapeHtml(title) + '"</strong>';
+      setTimeout(() => {
+        nowPlaying.innerHTML = '<span class="np-done">Done! Hit play again, or start over to remix it.</span>';
+      }, totalSec * 1000 + 200);
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, c => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[c]));
+    }
+
+    // --- UI RENDERING ---
+    function renderOptions(containerId, items, onPick, selectedId) {
+      const container = document.getElementById(containerId);
+      container.innerHTML = '';
+      items.forEach(item => {
+        const btn = document.createElement('button');
+        btn.className = 'builder-option color-' + item.color;
+        if (selectedId === item.id) btn.classList.add('selected');
+        btn.innerHTML = '<div class="opt-name">' + item.name + '</div>' +
+                        '<div class="opt-desc">' + item.desc + '</div>' +
+                        '<div class="opt-preview">&#9658; Preview</div>';
+        btn.addEventListener('click', () => onPick(item, btn));
+        container.appendChild(btn);
+      });
+    }
+
+    function pickHelper(key, items, previewFn) {
+      return function (item, btn) {
+        state[key] = item;
+        document.querySelectorAll('#' + btn.parentElement.id + ' .builder-option').forEach(b => b.classList.remove('selected'));
+        btn.classList.add('selected');
+        previewFn(item);
+        updateNav();
+      };
+    }
+
+    function renderRecipe() {
+      const r = document.getElementById('builderRecipe');
+      r.innerHTML =
+        '<div class="recipe-title">Your Song Recipe</div>' +
+        '<div class="recipe-row"><span class="recipe-label">Vibe</span><span class="recipe-value">' + state.vibe.name + '</span></div>' +
+        '<div class="recipe-row"><span class="recipe-label">Tempo</span><span class="recipe-value">' + state.tempo.name + ' (' + state.tempo.bpm + ' BPM)</span></div>' +
+        '<div class="recipe-row"><span class="recipe-label">Drums</span><span class="recipe-value">' + state.drum.name + '</span></div>' +
+        '<div class="recipe-row"><span class="recipe-label">Chords</span><span class="recipe-value">' + state.chord.name + '</span></div>' +
+        '<div class="recipe-row"><span class="recipe-label">Melody</span><span class="recipe-value">' + state.melody.name + '</span></div>';
+    }
+
+    function updateNav() {
+      const back = document.getElementById('builderBack');
+      const next = document.getElementById('builderNext');
+      back.style.visibility = state.step === 1 ? 'hidden' : 'visible';
+      next.style.visibility = state.step === 6 ? 'hidden' : 'visible';
+      const keyForStep = { 1: 'vibe', 2: 'tempo', 3: 'drum', 4: 'chord', 5: 'melody' };
+      const k = keyForStep[state.step];
+      next.disabled = k && !state[k];
+      document.getElementById('stepLabel').textContent = 'Step ' + state.step + ' of 6';
+      const dots = document.querySelectorAll('#builderDots .builder-dot');
+      dots.forEach((d, i) => d.classList.toggle('active', i < state.step));
+    }
+
+    function showStep(n) {
+      state.step = n;
+      document.querySelectorAll('.builder-step').forEach(el => {
+        el.classList.toggle('active', Number(el.dataset.step) === n);
+      });
+      if (n === 6) renderRecipe();
+      updateNav();
+    }
+
+    // --- INIT ---
+    function init() {
+      // Build progress dots
+      const dotsContainer = document.getElementById('builderDots');
+      for (let i = 0; i < 6; i++) {
+        const d = document.createElement('span');
+        d.className = 'builder-dot';
+        if (i === 0) d.classList.add('active');
+        dotsContainer.appendChild(d);
+      }
+
+      renderOptions('vibeOptions',   VIBES,         pickHelper('vibe',   VIBES,         previewVibe));
+      renderOptions('tempoOptions',  TEMPOS,        pickHelper('tempo',  TEMPOS,        previewTempo));
+      renderOptions('drumOptions',   DRUMS,         pickHelper('drum',   DRUMS,         previewDrum));
+      renderOptions('chordOptions',  PROGRESSIONS,  pickHelper('chord',  PROGRESSIONS,  previewChord));
+      renderOptions('melodyOptions', MELODIES,      pickHelper('melody', MELODIES,      previewMelody));
+
+      document.getElementById('builderBack').addEventListener('click', () => {
+        if (state.step > 1) showStep(state.step - 1);
+      });
+      document.getElementById('builderNext').addEventListener('click', () => {
+        if (state.step < 6) showStep(state.step + 1);
+      });
+      document.getElementById('songName').addEventListener('input', (e) => {
+        state.name = e.target.value;
+      });
+      document.getElementById('builderPlay').addEventListener('click', playSong);
+      document.getElementById('builderRestart').addEventListener('click', () => {
+        state.vibe = state.tempo = state.drum = state.chord = state.melody = null;
+        state.name = '';
+        document.getElementById('songName').value = '';
+        document.getElementById('nowPlaying').innerHTML = '';
+        document.querySelectorAll('.builder-option').forEach(b => b.classList.remove('selected'));
+        showStep(1);
+      });
+
+      updateNav();
+    }
+
+    if (document.getElementById('builder')) init();
+  })();
+  </script>
+</body>
+</html>
